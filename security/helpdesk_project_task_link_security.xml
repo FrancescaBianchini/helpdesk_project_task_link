@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Categoria di sicurezza dedicata: comparira' come riga selezionabile
+        nella scheda "Diritti di accesso" del profilo utente, sotto la voce
+        "Helpdesk Project Task".
+    -->
+    <record id="module_category_helpdesk_project_task_link"
+            model="ir.module.category">
+        <field name="name">Helpdesk Project Task</field>
+        <field name="description">
+            Permessi per la creazione di task di progetto a partire da
+            ticket Helpdesk.
+        </field>
+        <field name="sequence">90</field>
+    </record>
+
+    <!--
+        Gruppo da abilitare nel profilo utente per consentire la
+        visualizzazione del pulsante "Crea task di progetto" sui ticket.
+
+        Implica automaticamente il gruppo Helpdesk/Utente: assegnando
+        questo ruolo a un utente, questo riceve anche l'accesso base
+        all'helpdesk se non lo possiede gia'.
+    -->
+    <record id="group_helpdesk_create_project_task" model="res.groups">
+        <field name="name">Crea task di progetto da ticket</field>
+        <field name="category_id"
+               ref="module_category_helpdesk_project_task_link"/>
+        <field name="implied_ids"
+               eval="[(4, ref('helpdesk.group_helpdesk_user'))]"/>
+        <field name="comment">
+            Consente di vedere e usare il pulsante "Crea task di progetto"
+            sui ticket Helpdesk e di creare task collegati nei progetti.
+        </field>
+    </record>
+
+</odoo>

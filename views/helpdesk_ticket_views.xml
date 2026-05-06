@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Estensione form helpdesk.ticket: bottone header + smart button -->
+    <record id="helpdesk_ticket_view_form_inherit_project_task_link"
+            model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.inherit.project.task.link</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Bottone "Crea task di progetto" nell'header.
+                 Visibile solo agli utenti con il gruppo dedicato. -->
+            <xpath expr="//header" position="inside">
+                <button name="action_open_create_task_wizard"
+                        type="object"
+                        string="Crea task di progetto"
+                        class="oe_highlight"
+                        groups="helpdesk_project_task_link.group_helpdesk_create_project_task"/>
+            </xpath>
+
+            <!-- Smart button con contatore task collegati -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_project_tasks"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-tasks"
+                        invisible="project_task_count == 0"
+                        groups="helpdesk.group_helpdesk_user">
+                    <field name="project_task_count"
+                           widget="statinfo"
+                           string="Tasks"/>
+                </button>
+            </xpath>
+
+            <!-- Campi tecnici nascosti per logica view -->
+            <xpath expr="//div[@name='button_box']" position="before">
+                <field name="project_task_ids" invisible="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_helpdesk_create_task_wizard_role,helpdesk.create.task.wizard create role,model_helpdesk_create_task_wizard,helpdesk_project_task_link.group_helpdesk_create_project_task,1,1,1,1
+access_helpdesk_create_task_wizard_manager,helpdesk.create.task.wizard helpdesk manager,model_helpdesk_create_task_wizard,helpdesk.group_helpdesk_manager,1,1,1,1

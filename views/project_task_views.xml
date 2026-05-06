@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Estensione form project.task: smart button verso il ticket -->
+    <record id="project_task_view_form_inherit_helpdesk_ticket_link"
+            model="ir.ui.view">
+        <field name="name">project.task.form.inherit.helpdesk.ticket.link</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button verso il ticket di origine -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_helpdesk_ticket"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-life-ring"
+                        invisible="not helpdesk_ticket_id"
+                        groups="helpdesk.group_helpdesk_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Ticket</span>
+                        <span class="o_stat_text">Helpdesk</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- Riferimento al ticket nei dettagli del task -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="helpdesk_ticket_id"
+                       readonly="1"
+                       groups="helpdesk.group_helpdesk_user"
+                       options="{'no_create': True, 'no_open': False}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
